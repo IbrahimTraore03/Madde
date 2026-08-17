@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqtiers – Kontakt</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">💰</span>
+      <span class="brand-text">
+        <span class="brand-name">Aqtiers</span>
+        <span class="brand-logo-note">[Logga ska vara här]</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Öppna meny">☰ Meny</button>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Hem</a></li>
+        <li><a href="forelasningsmaterial.html">Föreläsningsmaterial</a></li>
+        <li><a href="kalender.html">Kalender</a></li>
+        <li><a href="fragelada.html">Frågelåda</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="container">
+      <h1 class="section-title">Kontakt</h1>
+      <p class="section-subtitle">Hör av dig till oss – vi svarar så snart vi kan.</p>
+
+      <div class="contact-grid">
+        <div class="card">
+          <span class="icon" aria-hidden="true">✉️</span>
+          <strong>Mejl</strong>
+          <p>[mejladress@aqtiers.se]</p>
+          <div class="placeholder-note">Riktig mejladress saknas</div>
+        </div>
+        <div class="card">
+          <span class="icon" aria-hidden="true">📞</span>
+          <strong>Telefon</strong>
+          <p>[Telefonnummer]</p>
+          <div class="placeholder-note">Riktigt nummer saknas</div>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:48px;">Skicka ett meddelande</h2>
+      <div class="form-box">
+        <form data-fake-submit>
+          <label for="namn">Namn</label>
+          <input type="text" id="namn" name="namn" required>
+
+          <label for="kontakt-email">Mejladress</label>
+          <input type="email" id="kontakt-email" name="email" required>
+
+          <label for="meddelande">Meddelande</label>
+          <textarea id="meddelande" name="meddelande" required></textarea>
+
+          <button type="submit" class="btn btn-primary btn-block">Skicka</button>
+        </form>
+        <div class="form-success">
+          Tack för ditt meddelande! (Prototyp – skickas inte någonstans ännu.)
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Aqtiers. Alla rättigheter förbehållna.</p>
+    <p class="placeholder-note">Detta är en designskiss – innehåll och funktioner är platshållare.</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

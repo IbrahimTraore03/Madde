@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqtiers – Hem</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">💰</span>
+      <span class="brand-text">
+        <span class="brand-name">Aqtiers</span>
+        <span class="brand-logo-note">[Logga ska vara här]</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Öppna meny">☰ Meny</button>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" aria-current="page">Hem</a></li>
+        <li><a href="forelasningsmaterial.html">Föreläsningsmaterial</a></li>
+        <li><a href="kalender.html">Kalender</a></li>
+        <li><a href="fragelada.html">Frågelåda</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="signup-cta">
+        <a href="#nyhetsbrev" class="btn btn-primary btn-large">Signa upp här</a>
+      </div>
+      <h1>Välkommen till Aqtiers</h1>
+      <p class="tagline">
+        Håll koll på nästa event, ta del av föreläsningsmaterial och bli en del av communityt.
+      </p>
+    </div>
+  </section>
+
+  <section id="nedrakning" class="countdown-section">
+    <div class="container countdown-box" data-countdown>
+      <h2 class="section-title">Nedräkning till nästa event</h2>
+      <p class="event-name">[Namn på nästa event]</p>
+      <div class="countdown-timer">
+        <div class="unit"><span class="value" data-days>00</span><span class="label">Dagar</span></div>
+        <div class="unit"><span class="value" data-hours>00</span><span class="label">Timmar</span></div>
+        <div class="unit"><span class="value" data-minutes>00</span><span class="label">Minuter</span></div>
+        <div class="unit"><span class="value" data-seconds>00</span><span class="label">Sekunder</span></div>
+      </div>
+      <span class="placeholder-note">Platshållardatum – byt ut i js/script.js (initCountdown)</span>
+      <br>
+      <a href="#nyhetsbrev" class="btn btn-secondary" style="margin-top:20px;">Anmäl dig till eventet</a>
+    </div>
+  </section>
+
+  <section id="community" class="community-section">
+    <div class="container">
+      <h2 class="section-title">Gå med i communityt</h2>
+      <p class="section-subtitle">Häng med oss där du trivs bäst.</p>
+      <div class="community-grid">
+        <a href="#" class="community-card card">
+          <span class="icon" aria-hidden="true">📷</span>
+          <strong>Instagram-grupp</strong>
+          <div class="placeholder-note">Länk saknas – lägg till</div>
+        </a>
+        <a href="#" class="community-card card">
+          <span class="icon" aria-hidden="true">💬</span>
+          <strong>WhatsApp-grupp</strong>
+          <div class="placeholder-note">Länk saknas – lägg till</div>
+        </a>
+        <a href="#" class="community-card card">
+          <span class="icon" aria-hidden="true">📱</span>
+          <strong>SMS-utskick</strong>
+          <div class="placeholder-note">Anmälningsflöde saknas – lägg till</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="nyhetsbrev" class="newsletter-section">
+    <div class="container">
+      <h2 class="section-title">Registrering till utskick</h2>
+      <p class="section-subtitle">Skriv in din mejladress för att få våra nyhetsbrev och eventuppdateringar.</p>
+      <div class="form-box">
+        <form data-fake-submit>
+          <label for="email">Mejladress</label>
+          <input type="email" id="email" name="email" placeholder="dig@example.com" required>
+          <button type="submit" class="btn btn-primary btn-block">Signa upp</button>
+        </form>
+        <div class="form-success">
+          Tack! (Prototyp – ingen mejladress sparas ännu, koppla på en riktig tjänst t.ex. Mailchimp.)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="utforska" class="explore-section">
+    <div class="container">
+      <h2 class="section-title">Utforska mer</h2>
+      <div class="card-grid">
+        <a href="forelasningsmaterial.html" class="card">
+          <strong>Föreläsningsmaterial</strong>
+          <p>Gå igenom tidigare föreläsningar när som helst.</p>
+        </a>
+        <a href="kalender.html" class="card">
+          <strong>Kalender</strong>
+          <p>Se kommande events och datum.</p>
+        </a>
+        <a href="fragelada.html" class="card">
+          <strong>Frågelåda</strong>
+          <p>Lämna anonyma frågor och önskemål.</p>
+        </a>
+        <a href="om-oss.html" class="card">
+          <strong>Om oss</strong>
+          <p>Lär känna Aqtiers och vår vision.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Aqtiers. Alla rättigheter förbehållna.</p>
+    <p class="placeholder-note">Detta är en designskiss – innehåll och funktioner är platshållare.</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

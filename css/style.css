@@ -1,0 +1,543 @@
+/* ===== Aqtiers – delad stylesheet =====
+   Färgschema enligt "Beskrivning av hemsida.pdf":
+   - Bakgrund: beige #F4F6F0
+   - Text: blå #26397A (alternativ nyans #120C76 används på accenter/knappar)
+*/
+
+:root {
+  --color-bg: #F4F6F0;
+  --color-text: #26397A;
+  --color-accent: #120C76;
+  --color-white: #ffffff;
+  --color-border: #d9ddd0;
+  --max-width: 1080px;
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(18, 12, 118, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Platshållare-märkning ---------- */
+.placeholder-note {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--color-accent);
+  background: rgba(18, 12, 118, 0.06);
+  border: 1px dashed var(--color-accent);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand-logo-note {
+  font-size: 0.65rem;
+  font-style: italic;
+  color: var(--color-accent);
+  opacity: 0.8;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+  color: var(--color-accent);
+  font-size: 1rem;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  background-color: rgba(18, 12, 118, 0.1);
+  color: var(--color-accent);
+}
+
+/* ---------- Knappar ---------- */
+.btn {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--color-accent);
+  font-size: 1rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-accent);
+}
+
+.btn-large {
+  font-size: 1.15rem;
+  padding: 18px 36px;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* ---------- Hero / signup-knapp högst upp ---------- */
+.hero {
+  text-align: center;
+  padding: 40px 24px 24px;
+}
+
+.hero .signup-cta {
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.hero p.tagline {
+  font-size: 1.1rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- Sektioner / kort ---------- */
+section {
+  padding: 48px 0;
+}
+
+.section-title {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.section-subtitle {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 32px;
+  opacity: 0.85;
+}
+
+.card {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- Nedräkning ---------- */
+.countdown-box {
+  text-align: center;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.countdown-timer .unit {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 22px;
+  min-width: 90px;
+}
+
+.countdown-timer .unit .value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  display: block;
+}
+
+.countdown-timer .unit .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.event-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+/* ---------- Community-knappar ---------- */
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.community-card {
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.community-card .icon {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ---------- Formulär ---------- */
+.form-box {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.form-box.wide {
+  max-width: 640px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 18px;
+  background-color: var(--color-white);
+  color: var(--color-text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-note {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-top: 8px;
+}
+
+.form-success {
+  display: none;
+  background-color: rgba(18, 12, 118, 0.08);
+  border: 1px solid var(--color-accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 16px;
+}
+
+.form-success.visible {
+  display: block;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.checkbox-row input {
+  margin-top: 4px;
+}
+
+.checkbox-row label {
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+/* ---------- Kalender ---------- */
+.calendar-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.calendar-nav button {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
+#calendar-month-label {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-grid .weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.7;
+  padding-bottom: 4px;
+}
+
+.calendar-grid .day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background-color: var(--color-white);
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.calendar-grid .day.empty {
+  background: transparent;
+}
+
+.calendar-grid .day.today {
+  border: 2px solid var(--color-accent);
+  font-weight: 700;
+}
+
+.calendar-grid .day.event::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+}
+
+.event-list li {
+  display: flex;
+  gap: 14px;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  align-items: baseline;
+}
+
+.event-list .date {
+  font-weight: 700;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+/* ---------- Kontakt ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-grid .card {
+  text-align: center;
+}
+
+.contact-grid .icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---------- Föreläsningsmaterial ---------- */
+.lecture-card h3 {
+  margin-top: 0;
+}
+
+.lecture-meta {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-bottom: 12px;
+}
+
+/* ---------- Om oss ---------- */
+.about-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ---------- Responsivt ---------- */
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+}
