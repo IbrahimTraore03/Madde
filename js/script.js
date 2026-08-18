@@ -1,8 +1,8 @@
-/* ===== Aqtiers – delad JavaScript =====
-   OBS: Detta är en skiss/prototyp. Formulären skickar INTE till någon
-   riktig server/databas – de visar bara en bekräftelse i gränssnittet.
-   Koppla på en riktig tjänst (t.ex. Mailchimp, Google Forms, ett API)
-   innan sidan går live på riktigt.
+/* ===== Aqtiers – shared JavaScript =====
+   NOTE: This is a design draft/prototype. Forms do NOT submit to any
+   real server/database – they just show a confirmation in the UI.
+   Connect a real service (e.g. Mailchimp, Google Forms, an API)
+   before the site actually goes live.
 */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCalendar();
 });
 
-/* ---------- Mobilmeny ---------- */
+/* ---------- Mobile menu ---------- */
 function initNavToggle() {
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".main-nav");
@@ -24,14 +24,14 @@ function initNavToggle() {
   });
 }
 
-/* ---------- Nedräkning till nästa event ----------
-   PLATSHÅLLARE: byt ut datumet nedan mot det riktiga eventdatumet.
+/* ---------- Countdown to the next event ----------
+   PLACEHOLDER: change the date below to the real event date.
 */
 function initCountdown() {
   const box = document.querySelector("[data-countdown]");
   if (!box) return;
 
-  // PLATSHÅLLARDATUM – byt ut mot riktigt eventdatum (ÅÅÅÅ-MM-DDTHH:MM:SS)
+  // PLACEHOLDER DATE – change to the real event date (YYYY-MM-DDTHH:MM:SS)
   const targetDate = new Date("2026-10-17T18:00:00");
 
   const els = {
@@ -47,7 +47,7 @@ function initCountdown() {
 
     if (diff <= 0) {
       box.querySelector(".countdown-timer").innerHTML =
-        '<p class="event-name">Eventet har startat – vi ses där! 🎉</p>';
+        '<p class="event-name">The event has started – see you there! 🎉</p>';
       clearInterval(timer);
       return;
     }
@@ -70,8 +70,8 @@ function initCountdown() {
   const timer = setInterval(tick, 1000);
 }
 
-/* ---------- Formulär (signup / frågelåda / kontakt) ----------
-   UI-only: förhindrar riktig submit och visar en bekräftelse istället.
+/* ---------- Forms (signup / questions / contact) ----------
+   UI-only: prevents the real submit and shows a confirmation instead.
 */
 function initFakeForms() {
   document.querySelectorAll("form[data-fake-submit]").forEach((form) => {
@@ -86,27 +86,27 @@ function initFakeForms() {
   });
 }
 
-/* ---------- Enkel månadskalender ---------- */
+/* ---------- Simple month calendar ---------- */
 function initCalendar() {
   const grid = document.querySelector("[data-calendar-grid]");
   const label = document.querySelector("#calendar-month-label");
   if (!grid || !label) return;
 
-  const weekdays = ["Mån", "Tis", "Ons", "Tors", "Fre", "Lör", "Sön"];
+  const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const monthNames = [
-    "Januari", "Februari", "Mars", "April", "Maj", "Juni",
-    "Juli", "Augusti", "September", "Oktober", "November", "December",
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
   ];
 
-  // PLATSHÅLLARE: exempel-events. Byt ut/komplettera med riktiga datum.
+  // PLACEHOLDER: sample events. Replace/extend with real dates.
   const events = {
-    // "ÅÅÅÅ-MM-DD": "Namn på event"
+    // "YYYY-MM-DD": "Event name"
   };
   const today = new Date();
   const sample1 = new Date(today.getFullYear(), today.getMonth(), 12);
   const sample2 = new Date(today.getFullYear(), today.getMonth(), 22);
-  events[formatKey(sample1)] = "Exempel-event (platshållare)";
-  events[formatKey(sample2)] = "Exempel-event (platshållare)";
+  events[formatKey(sample1)] = "Sample event (placeholder)";
+  events[formatKey(sample2)] = "Sample event (placeholder)";
 
   let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
 
@@ -128,7 +128,7 @@ function initCalendar() {
     label.textContent = `${monthNames[month]} ${year}`;
 
     const firstDay = new Date(year, month, 1);
-    // Måndag som första veckodag (0 = måndag ... 6 = söndag)
+    // Monday as the first day of the week (0 = Monday ... 6 = Sunday)
     const startOffset = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 

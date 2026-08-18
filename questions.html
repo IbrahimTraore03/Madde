@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqtiers – Ask us</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">💰</span>
+      <span class="brand-text">
+        <span class="brand-name">Aqtiers</span>
+        <span class="brand-logo-note">[Logo goes here]</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Open menu">☰ Menu</button>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="lectures.html">Lecture material</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
+        <li><a href="questions.html" aria-current="page">Ask us</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="container">
+      <h1 class="section-title">Ask us anything</h1>
+      <p class="section-subtitle">
+        Send in your questions, thoughts, or requests about upcoming events anonymously – we read everything!
+      </p>
+
+      <div class="form-box">
+        <form data-fake-submit>
+          <label for="question">Your question, thought, or request</label>
+          <textarea id="question" name="question" placeholder="Write here..." required></textarea>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="anonymous" name="anonymous" checked disabled>
+            <label for="anonymous">This is always sent anonymously</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send anonymously</button>
+        </form>
+        <div class="form-success">
+          Thanks for your question! (Prototype – no data is saved yet.)
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 Aqtiers. All rights reserved.</p>
+    <p class="placeholder-note">This is a design draft – content and features are placeholders.</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
