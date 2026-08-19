@@ -1,14 +1,15 @@
 /* ===== Aqtiers – shared JavaScript =====
-   NOTE: This is a design draft/prototype. Forms do NOT submit to any
-   real server/database – they just show a confirmation in the UI.
-   Connect a real service (e.g. Mailchimp, Google Forms, an API)
-   before the site actually goes live.
+   NOTE: Forms marked data-fake-submit are still prototype-only.
+   Content (countdown date, calendar events, texts) is placeholder until
+   js/cms.js is configured with a Sanity project id – then real content
+   is loaded from the CMS and these defaults are replaced.
 */
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavToggle();
   initCountdown();
   initFakeForms();
+  initEmailForms();
   initCalendar();
 });
 
@@ -25,14 +26,22 @@ function initNavToggle() {
 }
 
 /* ---------- Countdown to the next event ----------
-   PLACEHOLDER: change the date below to the real event date.
+   Runs with a placeholder date until cms.js re-calls it with the real
+   next event from Sanity: initCountdown("2026-12-01T18:00", "Event name")
 */
-function initCountdown() {
+function initCountdown(dateString, eventName) {
   const box = document.querySelector("[data-countdown]");
   if (!box) return;
 
-  // PLACEHOLDER DATE – change to the real event date (YYYY-MM-DDTHH:MM:SS)
-  const targetDate = new Date("2026-10-17T18:00:00");
+  // PLACEHOLDER DATE – replaced automatically once the CMS is connected
+  const targetDate = new Date(dateString || "2026-10-17T18:00:00");
+
+  if (eventName) {
+    const nameEl = box.querySelector(".event-name");
+    if (nameEl) nameEl.textContent = eventName;
+    const note = box.querySelector(".placeholder-note");
+    if (note) note.remove();
+  }
 
   const els = {
     days: box.querySelector("[data-days]"),
@@ -48,7 +57,7 @@ function initCountdown() {
     if (diff <= 0) {
       box.querySelector(".countdown-timer").innerHTML =
         '<p class="event-name">The event has started – see you there! 🎉</p>';
-      clearInterval(timer);
+      clearInterval(window.__aqtiersCountdownTimer);
       return;
     }
 
@@ -66,11 +75,12 @@ function initCountdown() {
     if (els.seconds) els.seconds.textContent = String(seconds).padStart(2, "0");
   }
 
+  if (window.__aqtiersCountdownTimer) clearInterval(window.__aqtiersCountdownTimer);
   tick();
-  const timer = setInterval(tick, 1000);
+  window.__aqtiersCountdownTimer = setInterval(tick, 1000);
 }
 
-/* ---------- Forms (signup / questions / contact) ----------
+/* ---------- Forms (newsletter/contact prototypes) ----------
    UI-only: prevents the real submit and shows a confirmation instead.
 */
 function initFakeForms() {
@@ -86,8 +96,54 @@ function initFakeForms() {
   });
 }
 
-/* ---------- Simple month calendar ---------- */
-function initCalendar() {
+/* ---------- Forms that email their submission via Web3Forms ----------
+   Used by the "Ask us" question box. Needs a real access key from
+   web3forms.com pasted into the form's hidden "access_key" field before
+   this actually sends anything.
+*/
+function initEmailForms() {
+  document.querySelectorAll("form[data-web3forms]").forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const successBox = form.parentElement.querySelector(".form-success");
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const accessKey = form.querySelector('input[name="access_key"]')?.value;
+
+      if (!accessKey || accessKey.startsWith("PASTE_")) {
+        alert("Not connected yet: paste a real Web3Forms access key into this form's access_key field first.");
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          if (successBox) successBox.classList.add("visible");
+          form.reset();
+        } else {
+          alert("Something went wrong sending your message. Please try again.");
+        }
+      } catch (err) {
+        alert("Something went wrong sending your message. Please try again.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  });
+}
+
+/* ---------- Simple month calendar ----------
+   Renders with sample events until cms.js re-calls it with real events
+   from Sanity: initCalendar({ "2026-12-01": "Event name", ... })
+*/
+function initCalendar(eventsMap) {
   const grid = document.querySelector("[data-calendar-grid]");
   const label = document.querySelector("#calendar-month-label");
   if (!grid || !label) return;
@@ -98,15 +154,20 @@ function initCalendar() {
     "July", "August", "September", "October", "November", "December",
   ];
 
-  // PLACEHOLDER: sample events. Replace/extend with real dates.
-  const events = {
-    // "YYYY-MM-DD": "Event name"
-  };
   const today = new Date();
-  const sample1 = new Date(today.getFullYear(), today.getMonth(), 12);
-  const sample2 = new Date(today.getFullYear(), today.getMonth(), 22);
-  events[formatKey(sample1)] = "Sample event (placeholder)";
-  events[formatKey(sample2)] = "Sample event (placeholder)";
+  let events = eventsMap;
+
+  if (!events) {
+    // PLACEHOLDER: sample events – replaced automatically once the CMS is connected
+    events = {};
+    const sample1 = new Date(today.getFullYear(), today.getMonth(), 12);
+    const sample2 = new Date(today.getFullYear(), today.getMonth(), 22);
+    events[formatKey(sample1)] = "Sample event (placeholder)";
+    events[formatKey(sample2)] = "Sample event (placeholder)";
+  } else {
+    const note = document.querySelector(".calendar-wrapper .placeholder-note");
+    if (note) note.remove();
+  }
 
   let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
 
@@ -160,14 +221,21 @@ function initCalendar() {
     }
   }
 
-  document.querySelector("#calendar-prev")?.addEventListener("click", () => {
-    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
-    render();
-  });
-  document.querySelector("#calendar-next")?.addEventListener("click", () => {
-    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
-    render();
-  });
+  // onclick (not addEventListener) so re-initializing never doubles the handlers
+  const prevBtn = document.querySelector("#calendar-prev");
+  const nextBtn = document.querySelector("#calendar-next");
+  if (prevBtn) {
+    prevBtn.onclick = () => {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+      render();
+    };
+  }
+  if (nextBtn) {
+    nextBtn.onclick = () => {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+      render();
+    };
+  }
 
   render();
 }

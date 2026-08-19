@@ -40,7 +40,10 @@
       </p>
 
       <div class="form-box">
-        <form data-fake-submit>
+        <form data-web3forms>
+          <input type="hidden" name="access_key" value="PASTE_WEB3FORMS_ACCESS_KEY_HERE">
+          <input type="hidden" name="subject" value="New anonymous question – Aqtiers website">
+          <input type="hidden" name="from_name" value="Aqtiers website – Ask us page">
           <label for="question">Your question, thought, or request</label>
           <textarea id="question" name="question" placeholder="Write here..." required></textarea>
 
@@ -52,8 +55,9 @@
           <button type="submit" class="btn btn-primary btn-block">Send anonymously</button>
         </form>
         <div class="form-success">
-          Thanks for your question! (Prototype – no data is saved yet.)
+          Thanks for your question!
         </div>
+        <p class="placeholder-note">Not live yet – waiting on a Web3Forms access key tied to the right Aqtiers inbox. See README.</p>
       </div>
     </div>
   </section>
@@ -67,5 +71,6 @@
 </footer>
 
 <script src="js/script.js"></script>
+<script src="js/cms.js"></script>
 </body>
 </html>

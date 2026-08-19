@@ -58,19 +58,21 @@ Statisk hemsida (HTML/CSS/JS), ingen backend. Formulär visar en bekräftelse me
 ### Beslut om hur det ska byggas
 - **Vem redigerar:** flera personer i Aqtiers → kräver enkel delning, inte skräddarsydda inloggningar.
 - **Byggsätt:** färdiga gratisverktyg, inte anpassad kod/egen backend.
-- **Budget:** gratis-nivåer för alla verktyg. Undantag: **domännamnet kostar** (ca 100–200 kr/år) — köps av Aqtiers själva när sidan är redo att gå live, inte förrän dess.
+- **Budget:** gratis-nivåer för alla verktyg. Undantag: **domän + webbhotell kostar** — köps av Aqtiers själva när sidan är redo att gå live, inte förrän dess.
 - **Förväntad skala:** under 500 prenumeranter.
 - **Textredigering:** ett riktigt CMS (Sanity) valdes framför Google Sheet — ger egna fält, textformatering och bilduppladdning, känns som en riktig adminsida. Tar lite längre tid att sätta upp men bättre för en publik, professionell sida.
-- **E-postinkorgar:** alla tre adresser ska nås från EN Gmail-inkorg, men man ska kunna välja vilken adress ett mejl skickas från. Löses gratis med Cloudflare Email Routing (vidarebefordran in) + Gmails "Skicka som" (för att välja avsändaradress ut). Kräver att domänen är köpt först, så detta sätts upp i samband med lanseringen.
+- **Hosting:** ändrat beslut — inte GitHub Pages längre. Aqtiers vill inte att GitHub ska vara värd för den publika live-sidan (GitHub Pages på gratisplanen kräver dessutom att repot är publikt om man skulle vilja hosta därifrån). GitHub-repot förblir publikt men används bara som källkodsförvaring/backup.
+- **Domän + webbhotell:** köps ihop hos **Loopia**. Loopias hotellpaket ger obegränsat antal e-postadresser på domänen, vilket löser e-postkraven utan extra verktyg (se nedan).
+- **E-postinkorgar:** löses direkt via Loopia — riktiga mejlkonton skapas för `questions@`, `info@`, `partnerships@aqtier.se` (och fler senare, ingår i hotellpaketet). Går att läsa/skriva via Loopias webbmail, eller koppla in i Gmail (Hämta post från andra konton via POP3 + "Skicka som") om man vill ha allt i en gemensam inkorg och kunna välja avsändaradress, precis som önskat.
 - **Språk:** hela sidan skrivs om till enbart engelska, svenskan tas bort.
 
 ### Vald arkitektur
 - **Adminpanel = Sanity CMS.** Ett gratis headless CMS med ett eget redigeringsgränssnitt ("Sanity Studio") där Aqtiers-medlemmar loggar in och redigerar: om oss-text, kontaktuppgifter, community-länkar, event/kalender, föreläsningsmaterial, nästa event-datum för nedräkningen. Hemsidan hämtar allt innehåll live från Sanity via API — ingen egen server behövs.
 - **Nyhetsbrev + välkomstmejl:** riktigt inbäddat Mailchimp-formulär (gratis upp till 500 kontakter). Mailchimps inbyggda "Welcome"-automation skickar automatiskt ett välkomstmejl så fort någon anmäler sig — Mailchimps egen prenumerantlista fungerar som "databasen", ingen egen databas behövs.
 - **Automatiskt utskick vid nytt event:** Sanity kan skicka en webhook när ett nytt event publiceras → Make.com (gratis, upp till 1000 körningar/månad) tar emot den och triggar ett mejlutskick via Mailchimp till prenumeranterna.
-- **Frågelåda:** ett Google Form — anonyma svar samlas i ett sheet, helt gratis.
-- **E-post på riktig domän:** Cloudflare Email Routing (gratis) vidarebefordrar `questions@`, `info@` och `partnerships@aqtier.se` till en gemensam Gmail-inkorg. Gmails "Skicka som"-funktion låter dig välja avsändaradress när du svarar/skriver nytt. Fler adresser går att lägga till senare på samma sätt, helt gratis.
-- **Domän:** köps av Aqtiers strax innan lansering (inte nu under byggfasen). Fram tills dess körs sidan vidare på gratis GitHub Pages-adress.
+- **Frågelåda:** ändrat beslut — inte Google Form längre. Frågorna ska maila direkt till en Aqtiers-inkorg istället för att samlas i ett externt Google-formulär. Löst med **Web3Forms** (gratis, upp till 250 inskick/månad): formuläret ligger kvar som det är på `questions.html`, men skickas nu (via `js/script.js` → `initEmailForms`) direkt till en mejladress som väljs när man skapar en gratis access key på web3forms.com. Kräver ingen egen backend.
+- **Hosting/publicering:** statiska filerna (HTML/CSS/JS) laddas upp till Loopia-webbhotellet via deras filhanterare eller FTP när vi vill publicera en uppdatering — inget bygg-steg krävs eftersom sidan är helt statisk.
+- **Domän + e-post:** köps/skapas av Aqtiers hos Loopia strax innan lansering (inte nu under byggfasen). Fram tills dess körs sidan lokalt/i förhandsgranskning.
 
 ### Ansvarsfördelning
 
@@ -78,26 +80,28 @@ Statisk hemsida (HTML/CSS/JS), ingen backend. Formulär visar en bekräftelse me
 - [ ] Sanity-konto (gratis)
 - [ ] Mailchimp-konto + Audience/lista + aktivera "Welcome"-automation
 - [ ] Make.com-konto, koppla Sanity-webhook → Mailchimp
-- [ ] Google Form för frågelådan
-- [ ] Köpa domänen `aqtier.se` (eller vald domän) — strax innan lansering
-- [ ] Sätta upp Cloudflare Email Routing + Gmail "Skicka som" när domänen är köpt
+- [ ] Skaffa en Aqtiers-mejladress att ta emot frågor på (tillfällig, tills `questions@aqtier.se` finns) — **väntar på detta just nu**
+- [ ] Skapa gratis Web3Forms-konto med den mejladressen, hämta access key
+- [ ] Köpa domän + webbhotellpaket hos Loopia — strax innan lansering
+- [ ] Skapa e-postkontona (`questions@`, `info@`, `partnerships@aqtier.se`) i Loopias kontrollpanel när domänen finns, ev. koppla in dem i Gmail
 
 **Utvecklaren bygger:**
-- [ ] Sätta upp Sanity-scheman (Event, Föreläsning, Om oss, Kontakt, Länkar) och koppla Studio
-- [ ] Koppla hemsidans sidor (Kalender, Föreläsningsmaterial, Om oss, Kontakt, nedräkning) till att hämta live-data från Sanity
+- [x] Sätta upp Sanity-scheman (Event, Föreläsning, Site settings) — ligger i `sanity-schemas/` med steg-för-steg-guide i `sanity-schemas/SETUP.md`
+- [x] Koppla hemsidans sidor till att hämta live-data från Sanity — `js/cms.js` är byggd och vilande; aktiveras genom att klistra in projekt-ID:t (steg 5 i SETUP.md). Tills dess visar sidan platshållarna som vanligt
 - [ ] Bygga Sanity → Make.com → Mailchimp-kopplingen för automatiska eventutskick
 - [ ] Byta nyhetsbrevsformuläret mot riktig Mailchimp-inbäddning
-- [ ] Byta frågelådan mot Google Form-inbäddning
-- [ ] Översätta allt innehåll på sidan till engelska
+- [x] Koppla frågelådans formulär till Web3Forms (`questions.html` + `js/script.js` → `initEmailForms`) — kodklart, väntar på riktig access key innan det är skarpt
+- [x] Översätta allt innehåll på sidan till engelska
 - [ ] Skriva en enkel steg-för-steg-instruktion för hur man redigerar i Sanity
-- [ ] Koppla på riktig domän + e-postvidarebefordran när Aqtiers köpt domänen
+- [ ] Ladda upp sidan till Loopia-webbhotellet och koppla domänen när Aqtiers köpt paketet
 
 **Framtida steg om communityt växer ur gratis-nivåerna:** utvärdera betald Mailchimp-nivå (fler än 500 prenumeranter) eller flytta e-post till en tjänst med riktiga separata inkorgar (t.ex. Zoho Mail, gratis upp till 5 användare, eller Google Workspace).
 
 ## Öppna frågor / pågående
 
-- **GitHub Pages:** aktivering pausad — "Build and deployment"-sektionen syntes inte i Settings → Pages vid senaste försöket, trots att repot är publikt. Felsökning pågår.
-- **Nästa steg i fas 2:** väntar på beslut om vad utvecklaren ska börja bygga först (Sanity-uppsättning och/eller engelsk översättning), samt att Aqtiers börjar skapa kontona ovan.
+- **GitHub Pages:** inte längre aktuellt — vi hostar via Loopia istället (se Fas 2). GitHub-repot förblir publikt men används bara som källkodsförvaring.
+- **Nästa steg i fas 2:** kodsidan av Sanity-integrationen är klar (vilande). Blockerat av att Aqtiers skapar konton: **Sanity** (följ `sanity-schemas/SETUP.md`), **Mailchimp**, senare Make.com och Loopia. Även Aqtiers-mejladress för frågelådan väntas fortfarande.
+- **Vid uppladdning till Loopia:** ladda INTE upp `README.md` eller `sanity-schemas/`-mappen — de är intern dokumentation. Allt i webbroten blir publikt läsbart.
 
 ---
 *Senast uppdaterad: 2026-08-18*
