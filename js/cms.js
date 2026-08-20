@@ -126,7 +126,6 @@ function applySettings(s) {
       img.style.width = "100%";
       img.style.height = "100%";
       img.style.objectFit = "contain";
-      img.style.borderRadius = "50%";
       el.appendChild(img);
     });
     document.querySelectorAll(".brand-logo-note").forEach((el) => el.remove());
