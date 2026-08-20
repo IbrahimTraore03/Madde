@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aqtiers – Home</title>
+<title>Aqtier – Home</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <a href="index.html" class="brand">
       <span class="brand-logo" aria-hidden="true">💰</span>
       <span class="brand-text">
-        <span class="brand-name">Aqtiers</span>
+        <span class="brand-name">Aqtier</span>
         <span class="brand-logo-note">[Logo goes here]</span>
       </span>
     </a>
@@ -21,10 +21,10 @@
     <nav class="main-nav">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="lectures.html">Lecture material</a></li>
-        <li><a href="calendar.html">Calendar</a></li>
-        <li><a href="questions.html">Ask us</a></li>
-        <li><a href="about.html">About us</a></li>
+        <li><a href="materials.html">Event materials</a></li>
+        <li><a href="calendar.html">Upcoming events</a></li>
+        <li><a href="questions.html">Ask Aqtier</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -36,18 +36,19 @@
   <section class="hero">
     <div class="container">
       <div class="signup-cta">
-        <a href="#newsletter" class="btn btn-primary btn-large">Sign up here</a>
+        <a href="#signup" class="btn btn-primary btn-large">Sign up here</a>
       </div>
-      <h1>Welcome to Aqtiers</h1>
-      <p class="tagline">
-        Keep track of the next event, catch up on lecture material, and become part of the community.
+      <h1 data-hero-heading>An investment community for women</h1>
+      <p class="tagline" data-hero-tagline>
+        Aqtier brings together women with a shared interest in finance, investing,
+        and personal development.
       </p>
     </div>
   </section>
 
   <section id="countdown" class="countdown-section">
     <div class="container countdown-box" data-countdown>
-      <h2 class="section-title">Countdown to the next event</h2>
+      <h2 class="section-title">Next event</h2>
       <p class="event-name">[Name of next event]</p>
       <div class="countdown-timer">
         <div class="unit"><span class="value" data-days>00</span><span class="label">Days</span></div>
@@ -55,25 +56,49 @@
         <div class="unit"><span class="value" data-minutes>00</span><span class="label">Minutes</span></div>
         <div class="unit"><span class="value" data-seconds>00</span><span class="label">Seconds</span></div>
       </div>
-      <span class="placeholder-note">Placeholder date – change in js/script.js (initCountdown)</span>
+      <span class="placeholder-note">Placeholder date – add the real event in the CMS</span>
       <br>
-      <a href="#newsletter" class="btn btn-secondary" style="margin-top:20px;" data-register-link>Register for the event</a>
+      <a href="#signup" class="btn btn-secondary" style="margin-top:20px;" data-register-link>Register for the event</a>
     </div>
   </section>
 
-  <section id="community" class="community-section">
+  <section id="signup" class="newsletter-section">
     <div class="container">
-      <h2 class="section-title">Join the community</h2>
-      <p class="section-subtitle">Hang out with us wherever you feel at home.</p>
+      <h2 class="section-title">Sign up</h2>
+      <p class="section-subtitle">
+        Join Aqtier free of charge and stay up to date with our latest news, upcoming events,
+        and opportunities. Sign up with your email address to become a member and receive
+        updates directly to your inbox.
+      </p>
+      <div class="form-box">
+        <form data-fake-submit>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-primary btn-block">Become a member</button>
+        </form>
+        <div class="form-success">
+          Thanks! (Prototype – no email address is saved yet, connect a real service e.g. Mailchimp.)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="connected" class="community-section">
+    <div class="container">
+      <h2 class="section-title">Stay connected</h2>
+      <p class="section-subtitle">
+        Stay connected with Aqtier and be the first to hear about upcoming events, news,
+        and opportunities. Join us through our available channels and stay up to date.
+      </p>
       <div class="community-grid">
         <a href="#" class="community-card card" data-link-instagram>
           <span class="icon" aria-hidden="true">📷</span>
-          <strong>Instagram group</strong>
+          <strong>Instagram</strong>
           <div class="placeholder-note">Link missing – add it</div>
         </a>
         <a href="#" class="community-card card" data-link-whatsapp>
           <span class="icon" aria-hidden="true">💬</span>
-          <strong>WhatsApp group</strong>
+          <strong>WhatsApp</strong>
           <div class="placeholder-note">Link missing – add it</div>
         </a>
         <a href="#" class="community-card card" data-link-sms>
@@ -85,42 +110,25 @@
     </div>
   </section>
 
-  <section id="newsletter" class="newsletter-section">
-    <div class="container">
-      <h2 class="section-title">Newsletter signup</h2>
-      <p class="section-subtitle">Enter your email address to get our newsletter and event updates.</p>
-      <div class="form-box">
-        <form data-fake-submit>
-          <label for="email">Email address</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required>
-          <button type="submit" class="btn btn-primary btn-block">Sign up</button>
-        </form>
-        <div class="form-success">
-          Thanks! (Prototype – no email address is saved yet, connect a real service e.g. Mailchimp.)
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="explore" class="explore-section">
     <div class="container">
       <h2 class="section-title">Explore more</h2>
       <div class="card-grid">
-        <a href="lectures.html" class="card">
-          <strong>Lecture material</strong>
-          <p>Go through past lectures anytime you like.</p>
+        <a href="materials.html" class="card">
+          <strong>Event materials</strong>
+          <p>Revisit presentations and key takeaways from past sessions.</p>
         </a>
         <a href="calendar.html" class="card">
-          <strong>Calendar</strong>
-          <p>See upcoming events and dates.</p>
+          <strong>Upcoming events</strong>
+          <p>See upcoming sessions, topics, and how to join.</p>
         </a>
         <a href="questions.html" class="card">
-          <strong>Ask us</strong>
-          <p>Leave anonymous questions and requests.</p>
+          <strong>Ask Aqtier</strong>
+          <p>Send us a question, suggestion, or topic idea.</p>
         </a>
         <a href="about.html" class="card">
-          <strong>About us</strong>
-          <p>Get to know Aqtiers and our vision.</p>
+          <strong>About Aqtier</strong>
+          <p>Get to know our community, vision, and partnerships.</p>
         </a>
       </div>
     </div>
@@ -130,8 +138,8 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 Aqtiers. All rights reserved.</p>
-    <p class="placeholder-note">This is a design draft – content and features are placeholders.</p>
+    <p>&copy; 2026 Aqtier. All rights reserved.</p>
+    <p class="placeholder-note">This is a design draft – some content and features are placeholders.</p>
   </div>
 </footer>
 

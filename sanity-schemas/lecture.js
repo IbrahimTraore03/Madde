@@ -1,13 +1,29 @@
-// Sanity schema: past lecture material listed on the Lectures page.
+// Sanity schema: past event material listed on the Event materials page,
+// grouped into Lectures / Workshops / Guest industry experts.
 export default {
   name: "lecture",
-  title: "Lecture",
+  title: "Event material",
   type: "document",
   fields: [
     {
       name: "title",
-      title: "Lecture title",
+      title: "Title",
       type: "string",
+      validation: (rule) => rule.required(),
+    },
+    {
+      name: "category",
+      title: "Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "Lecture", value: "lecture" },
+          { title: "Workshop", value: "workshop" },
+          { title: "Guest industry expert", value: "guest" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "lecture",
       validation: (rule) => rule.required(),
     },
     {
@@ -47,6 +63,6 @@ export default {
     },
   ],
   preview: {
-    select: { title: "title", subtitle: "speaker" },
+    select: { title: "title", subtitle: "category" },
   },
 };

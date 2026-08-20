@@ -1,4 +1,7 @@
-# Aqtiers – Hemsida
+# Aqtier – Hemsida
+
+> **Namnet stavas "Aqtier"** (utan s) — bekräftat i kravspec v2, 2026-08-20.
+> Tidigare versioner av sidan använde felaktigt "Aqtiers".
 
 Dokumentation av projektet: vad som är byggt, beslut som tagits, och planen framåt. Uppdateras allteftersom vi bygger vidare.
 
@@ -23,23 +26,33 @@ Statisk hemsida (HTML/CSS/JS), ingen backend. Formulär visar en bekräftelse me
 ### Sidstruktur
 | Fil | Innehåll |
 |---|---|
-| `index.html` | Home — hero, "Sign up here"-knapp, nedräkning, community-länkar, nyhetsbrevsformulär, snabblänkar |
-| `lectures.html` | Lista över tidigare föreläsningar (tidigare `forelasningsmaterial.html`) |
-| `calendar.html` | Månadskalender + lista över kommande events (tidigare `kalender.html`) |
-| `contact.html` | Kontaktuppgifter + kontaktformulär (tidigare `kontakt.html`) |
-| `questions.html` | Anonym frågelåda (tidigare `fragelada.html`) |
-| `about.html` | Om Aqtiers och vision (tidigare `om-oss.html`) |
-| `css/style.css` | Delad styling för alla sidor |
-| `js/script.js` | Mobilmeny, nedräkningslogik, formulär-stubbar, kalenderlogik (alla strängar nu på engelska) |
+| `index.html` | Home — hero, "Sign up here", nedräkning, Sign up, Stay connected, snabblänkar |
+| `materials.html` | Event materials i tre kategorier: Lectures, Workshops, Guest industry experts |
+| `calendar.html` | Upcoming events — månadskalender + eventlista |
+| `contact.html` | Kontaktuppgifter, teamet, partnerships, kontaktformulär |
+| `questions.html` | Ask Aqtier (anonym frågelåda) + FAQ |
+| `about.html` | About Aqtier, Our vision, Our partnerships |
+| `css/style.css` | Delad styling — Instrument Serif (rubriker) + Inter (brödtext) |
+| `js/script.js` | Mobilmeny, nedräkning, formulär, kalenderlogik |
+| `js/cms.js` | Hämtar innehåll från Sanity (vilande tills projekt-ID satts) |
 
-### Platshållare som behöver ersättas med riktigt innehåll
-- [ ] Nästa events namn och datum (`js/script.js` → `initCountdown`, variabeln `targetDate`)
-- [ ] Riktig "About us"-text och vision (`about.html`)
-- [ ] Kontakt: mejladress (just nu platshållare `info@aqtier.se`), ev. telefonnummer (`contact.html`)
-- [ ] Länkar: Instagram, WhatsApp, SMS-anmälan (`index.html`, community-sektionen)
-- [ ] Riktig logga (ersätter platshållarcirkeln i headern på alla sidor)
-- [ ] Riktigt föreläsningsmaterial: titlar, datum, länkar/filer (`lectures.html`)
-- [ ] Riktiga kommande events (`calendar.html` + `js/script.js` → `initCalendar`, `events`-objektet)
+### Innehåll som är på plats (från kravspec v2, 2026-08-20)
+- [x] About Aqtier-text och Our vision
+- [x] Sign up- och Stay connected-texter
+- [x] Event materials-intro + tre kategorier
+- [x] Upcoming events-intro
+- [x] Kontakt: `info@aqtier.se`, teamet (4 personer med mejl), `partnerships@aqtier.se`
+- [x] Ask Aqtier-text + fyra FAQ-frågor
+- [x] Partnerskap: KTH, Jönköpings universitet, Handelshögskolan, Linköpings universitet
+
+### Platshållare som fortfarande saknas
+- [ ] Riktig logga (platshållarcirkel med 💰 i headern) — laddas upp i Sanity
+- [ ] Nästa events namn och datum — läggs in i Sanity
+- [ ] Telefonnummer (just nu `08-00 00 00 00`, markerat som ej bekräftat)
+- [ ] Länkar: Instagram, WhatsApp, SMS-anmälan
+- [ ] Beskrivningar för de fyra partnerskapen ("In our collaboration with …")
+- [ ] Riktigt eventmaterial (titlar, datum, filer/länkar)
+- [ ] Teamets jobbtitlar är preliminära enligt kravspec — bekräfta före lansering
 
 ### Beslut som togs under byggfasen (frågor & svar)
 1. **Sidstruktur:** flera sidor med gemensam meny — inte en lång scroll-sida.
@@ -86,8 +99,9 @@ Statisk hemsida (HTML/CSS/JS), ingen backend. Formulär visar en bekräftelse me
 - [ ] Skapa e-postkontona (`questions@`, `info@`, `partnerships@aqtier.se`) i Loopias kontrollpanel när domänen finns, ev. koppla in dem i Gmail
 
 **Utvecklaren bygger:**
-- [x] Sätta upp Sanity-scheman (Event, Föreläsning, Site settings) — ligger i `sanity-schemas/` med steg-för-steg-guide i `sanity-schemas/SETUP.md`
+- [x] Sätta upp Sanity-scheman — sex typer i `sanity-schemas/` (Site settings, Event, Event material, Team member, Partnership, FAQ) med guide i `sanity-schemas/SETUP.md`
 - [x] Koppla hemsidans sidor till att hämta live-data från Sanity — `js/cms.js` är byggd och vilande; aktiveras genom att klistra in projekt-ID:t (steg 5 i SETUP.md). Tills dess visar sidan platshållarna som vanligt
+- [x] Designpass: Instrument Serif + Inter, större hero och nedräkning, mjukare kort med hover, blur i headern, FAQ- och team-sektioner
 - [ ] Bygga Sanity → Make.com → Mailchimp-kopplingen för automatiska eventutskick
 - [ ] Byta nyhetsbrevsformuläret mot riktig Mailchimp-inbäddning
 - [x] Koppla frågelådans formulär till Web3Forms (`questions.html` + `js/script.js` → `initEmailForms`) — kodklart, väntar på riktig access key innan det är skarpt
